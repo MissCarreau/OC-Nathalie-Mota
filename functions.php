@@ -40,6 +40,16 @@ function motaphoto_enqueue_assets() {
             true
         );
     }
+
+    if (is_singular('photo')) {
+        wp_enqueue_script(
+            'motaphoto-photo-contact',
+            $uri . '/js/photo-contact.js',
+            ['jquery', 'motaphoto-contact'],
+            filemtime($directory . '/js/photo-contact.js'),
+            true
+        );
+    }
 }
 add_action('wp_enqueue_scripts', 'motaphoto_enqueue_assets');
 
