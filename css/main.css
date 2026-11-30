@@ -566,6 +566,20 @@ body.contact-open {
   -webkit-text-stroke: 3px #fff;
 }
 
+.home-gallery {
+  width: calc(100% - 40px);
+  max-width: 1140px;
+  margin: 60px auto 80px;
+}
+.home-gallery__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.home-gallery__list .photo-card {
+  width: calc((100% - 20px) / 2);
+}
+
 @media (max-width: 1200px) {
   .home-hero__title {
     font-size: 64px;
@@ -575,6 +589,12 @@ body.contact-open {
   .home-hero__title {
     font-size: 40px;
     -webkit-text-stroke-width: 1px;
+  }
+  .home-gallery {
+    margin: 30px auto 40px;
+  }
+  .home-gallery__list .photo-card {
+    width: 100%;
   }
 }
 @media (max-width: 480px) {

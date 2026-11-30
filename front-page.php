@@ -29,6 +29,36 @@
 
         <h1 id="home-title" class="home-hero__title">Photographe event</h1>
     </section>
+
+    <section class="home-gallery" aria-label="Catalogue des photos">
+        <?php
+        $photos = new WP_Query([
+            'post_type'      => 'photo',
+            'post_status'    => 'publish',
+            'posts_per_page' => 8,
+            'paged'          => 1,
+            'orderby'        => [
+                'date' => 'DESC',
+                'ID'   => 'DESC',
+            ],
+        ]);
+        ?>
+
+        <?php if ($photos->have_posts()) : ?>
+            <div class="home-gallery__list" id="photo-list">
+                <?php
+                while ($photos->have_posts()) :
+                    $photos->the_post();
+                    get_template_part('templates_part/photo-block');
+                endwhile;
+                ?>
+            </div>
+        <?php else : ?>
+            <p>Aucune photo disponible pour le moment.</p>
+        <?php endif; ?>
+
+        <?php wp_reset_postdata(); ?>
+    </section>
 </main>
 
 <?php get_footer(); ?>
