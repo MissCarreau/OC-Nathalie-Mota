@@ -57,6 +57,11 @@
             <p>Aucune photo disponible pour le moment.</p>
         <?php endif; ?>
 
+        <?php if ($photos->max_num_pages > 1) : ?>
+            <button type="button" id="load-more-photos" class="home-gallery__more" data-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce('motaphoto_load_photos')); ?>" aria-controls="photo-list"> Charger plus </button>
+            <p id="gallery-status" class="home-gallery__status" role="status"></p>
+        <?php endif; ?>
+
         <?php wp_reset_postdata(); ?>
     </section>
 </main>

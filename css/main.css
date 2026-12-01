@@ -580,6 +580,35 @@ body.contact-open {
   width: calc((100% - 20px) / 2);
 }
 
+.home-gallery__more {
+  display: block;
+  width: 270px;
+  max-width: 100%;
+  margin: 40px auto 0;
+  padding: 15px;
+  border: 0;
+  border-radius: 2px;
+  background: #d8d8d8;
+  color: #000;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 200ms, color 200ms;
+}
+.home-gallery__more:hover, .home-gallery__more:focus-visible {
+  background: #000;
+  color: #fff;
+}
+.home-gallery__more[hidden] {
+  display: none;
+}
+.home-gallery__status {
+  margin-top: 20px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  text-align: center;
+}
+
 @media (max-width: 1200px) {
   .home-hero__title {
     font-size: 64px;
