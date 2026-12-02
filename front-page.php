@@ -30,8 +30,22 @@
         <h1 id="home-title" class="home-hero__title">Photographe event</h1>
     </section>
 
-    <section class="home-gallery" aria-label="Catalogue des photos">
+    <section class="home-gallery" aria-label="Catalogue des photos"  data-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce('motaphoto_load_photos')); ?>">
         <?php
+         $categories = get_terms([
+            'taxonomy'   => 'categorie_photo',
+            'hide_empty' => false,
+            'orderby'    => 'name',
+            'order'      => 'ASC',
+        ]);
+
+        $formats = get_terms([
+            'taxonomy'   => 'format_photo',
+            'hide_empty' => false,
+            'orderby'    => 'name',
+            'order'      => 'ASC',
+        ]);
+
         $photos = new WP_Query([
             'post_type'      => 'photo',
             'post_status'    => 'publish',
@@ -43,6 +57,36 @@
             ],
         ]);
         ?>
+
+        <div class="home-gallery__filters">
+            <select id="photo-category" aria-label="Filtrer par catégorie" aria-controls="photo-list">
+                <option value="0">Catégories</option>
+                <?php if (!is_wp_error($categories)) : ?>
+                    <?php foreach ($categories as $category) : ?>
+                        <option value="<?php echo esc_attr($category->term_id); ?>">
+                            <?php echo esc_html($category->name); ?>
+                        </option>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </select>
+
+            <select id="photo-format" aria-label="Filtrer par format" aria-controls="photo-list">
+                <option value="0">Formats</option>
+                <?php if (!is_wp_error($formats)) : ?>
+                    <?php foreach ($formats as $format) : ?>
+                        <option value="<?php echo esc_attr($format->term_id); ?>">
+                            <?php echo esc_html($format->name); ?>
+                        </option>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </select>
+
+            <select id="photo-order" aria-label="Trier par date" aria-controls="photo-list">
+                <option value="DESC">Trier par</option>
+                <option value="DESC">Plus récentes</option>
+                <option value="ASC">Plus anciennes</option>
+            </select>
+        </div>
 
         <?php if ($photos->have_posts()) : ?>
             <div class="home-gallery__list" id="photo-list">

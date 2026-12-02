@@ -65,6 +65,14 @@ function motaphoto_enqueue_gallery() {
         filemtime(get_template_directory() . '/js/gallery.js'),
         true
     );
+
+    wp_enqueue_script(
+        'motaphoto-filters',
+        get_template_directory_uri() . '/js/filters.js',
+        ['motaphoto-gallery'],
+        filemtime(get_template_directory() . '/js/filters.js'),
+        true
+    );
 }
 add_action('wp_enqueue_scripts', 'motaphoto_enqueue_gallery');
 
@@ -80,26 +88,65 @@ function motaphoto_load_photos() {
     $page = filter_var(
         wp_unslash($_POST['page'] ?? ''),
         FILTER_VALIDATE_INT,
-        ['options' => ['min_range' => 2]]
+        ['options' => ['min_range' => 1]]
     );
 
-    if (false === $page) {
+    $category = filter_var(
+        wp_unslash($_POST['category'] ?? '0'),
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 0]]
+    );
+
+    $format = filter_var(
+        wp_unslash($_POST['format'] ?? '0'),
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 0]]
+    );
+
+    if (false === $page || false === $category || false === $format) {
         wp_send_json_error(
-            ['message' => 'Numéro de page invalide.'],
+            ['message' => 'Les paramètres de recherche sont invalides.'],
             400
         );
     }
 
-    $photos = new WP_Query([
+    $order = ($_POST['order'] ?? 'DESC') === 'ASC' ? 'ASC' : 'DESC';
+
+    $args = [
         'post_type'      => 'photo',
         'post_status'    => 'publish',
         'posts_per_page' => 8,
         'paged'          => $page,
         'orderby'        => [
-            'date' => 'DESC',
-            'ID'   => 'DESC',
+            'date' => $order,
+            'ID'   => $order,
         ],
-    ]);
+    ];
+
+    $tax_query = [];
+
+    if ($category > 0) {
+        $tax_query[] = [
+            'taxonomy' => 'categorie_photo',
+            'field'    => 'term_id',
+            'terms'    => [$category],
+        ];
+    }
+
+    if ($format > 0) {
+        $tax_query[] = [
+            'taxonomy' => 'format_photo',
+            'field'    => 'term_id',
+            'terms'    => [$format],
+        ];
+    }
+
+    if (!empty($tax_query)) {
+        $tax_query['relation'] = 'AND';
+        $args['tax_query'] = $tax_query;
+    }
+
+    $photos = new WP_Query($args);
 
     ob_start();
 
